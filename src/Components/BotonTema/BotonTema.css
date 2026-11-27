@@ -1,0 +1,23 @@
+.boton-tema {
+  width: 1.35rem;
+  height: 1.35rem;
+  color: var(--fg);
+  opacity: .8;
+  cursor: pointer;
+  transition: opacity .25s, color .25s;
+}
+
+.boton-tema:hover {
+  opacity: 1;
+  color: var(--accent);
+}
+
+.boton-tema:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.boton-tema svg {
+  width: 100%;
+  height: 100%;
+}

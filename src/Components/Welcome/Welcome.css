@@ -1,94 +1,387 @@
+/* Inicio "Apertura + Índice". Medidas y razones en DESIGN.md, sección 7. */
+
+/* Contenedor de consultas: todas las medidas salen del tamaño de la pantalla (cqi / cqb) */
 .welcome {
-    min-height: 100vh;
-    position: relative;
-    padding: 0 8%;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-  }
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  container-type: size;
+  overflow: hidden;
+  background-color: var(--bg);
+}
 
+.welcome__lienzo {
+  /* Alturas de la grilla: arriba, medio y abajo, como la F */
+  --y1: 30%;
+  --y2: 50%;
+  --y3: 70%;
+  /* Unidad del logo compacto: 70.5 unidades ≈ 40 % del ancho */
+  --u: min(.56cqi, 1.6cqb);
+  --edge: clamp(14px, 3.4cqi, 44px);
 
-  .welcome__textos {
-    text-align: left;
-    height: auto;
-    font-family: var(--tipo-principal);
-    font-size: 5vw;
+  position: absolute;
+  inset: 0;
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  hyphens: none;
+}
 
-    display: flex;
-    flex-direction: column;
-    justify-content:space-between;
-    gap: 1em;
-  }
+/* ---------- Líneas ---------- */
+.welcome__linea {
+  position: absolute;
+  height: var(--lw);
+  margin-top: calc(var(--lw) / -2);
+  border-radius: 99px;
+  background-color: var(--fg);
+  animation: welcome-crecer .85s var(--ease) both;
+  animation-delay: calc(.45s + var(--orden) * 70ms);
+  transition: left 1.15s var(--ease), width 1.15s var(--ease), top 1.15s var(--ease), background-color .25s;
+}
+
+/* Las líneas nunca tocan el borde: así se ven las dos puntas redondas */
+.welcome__linea--f1,
+.welcome__linea--f2,
+.welcome__linea--f3 {
+  left: var(--edge);
+  width: calc(var(--largo) + var(--extra, 0%));
+  transform-origin: right;
+}
+.welcome__linea--f1 { top: var(--y1); --largo: 21%; }
+.welcome__linea--f2 { top: var(--y2); --largo: 15%; }
+.welcome__linea--f3 { top: var(--y3); --largo: 9.5%; }
+
+.welcome__linea--d1,
+.welcome__linea--d2 {
+  left: 36%;
+  width: 50%;
+  transform-origin: left;
+}
+.welcome__linea--d1 { top: var(--y1); }
+.welcome__linea--d2 { top: var(--y3); }
+
+.welcome__linea--d3,
+.welcome__linea--d4 {
+  left: 80%;
+  width: calc(20% - var(--edge));
+  transform-origin: left;
+}
+.welcome__linea--d3 { top: calc(var(--y1) + (var(--y3) - var(--y1)) / 3); }
+.welcome__linea--d4 { top: calc(var(--y1) + (var(--y3) - var(--y1)) * 2 / 3); }
+
+.welcome__guion {
+  position: absolute;
+  left: 30.5%;
+  top: var(--y1);
+  width: var(--lw);
+  height: calc(var(--y3) - var(--y1));
+  margin-left: calc(var(--lw) / -2);
+  border-radius: 99px;
+  background-color: var(--accent);
+  transform: rotate(13deg);
+  animation: welcome-cortar .5s var(--ease) both .1s;
+  transition: left 1.15s var(--ease), top 1.15s var(--ease), height 1.15s var(--ease), transform 1.15s var(--ease);
+}
+
+/* ---------- Menú en la F ---------- */
+.welcome__indice-link {
+  position: absolute;
+  z-index: 2;
+  left: var(--edge);
+  translate: 0 calc(-100% - .45rem);
+  display: block;
+  padding-block: .3rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity .6s ease calc(.95s + var(--orden) * .09s), color .25s, transform .35s var(--ease);
+}
+.welcome__indice-link--1 { top: var(--y1); }
+.welcome__indice-link--2 { top: var(--y2); }
+.welcome__indice-link--3 { top: var(--y3); }
+
+.welcome__indice-link:hover,
+.welcome__indice-link:focus-visible {
+  color: var(--accent-text);
+  transform: translateX(.4rem);
+}
+
+.welcome__indice-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Al pasar por un botón, su línea se pone roja y se estira */
+.welcome__lienzo:has(.welcome__indice-link--1:hover) .welcome__linea--f1,
+.welcome__lienzo:has(.welcome__indice-link--2:hover) .welcome__linea--f2,
+.welcome__lienzo:has(.welcome__indice-link--3:hover) .welcome__linea--f3 {
+  background-color: var(--accent);
+  --extra: 3%;
+}
+
+/* ---------- Nombre, adentro de la D ---------- */
+.welcome__nombre {
+  position: absolute;
+  left: 38.5%;
+  right: 21.5%;
+  top: var(--y1);
+  bottom: calc(100% - var(--y3));
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 2.2cqb;
+  transition: opacity .8s ease .75s, transform .9s var(--ease) .7s;
+}
+
+.welcome__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 4cqi, 4.8rem);
+  font-weight: 300;
+  letter-spacing: .14em;
+  line-height: 1.06;
+  text-transform: uppercase;
+  color: var(--fg);
+}
+
+/* ---------- Tema y barra inferior ---------- */
+.welcome__tardio {
+  animation: welcome-aparecer .7s ease both 2.5s;
+}
+
+.welcome__tema {
+  position: absolute;
+  z-index: 3;
+  top: var(--edge);
+  right: var(--edge);
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+}
+
+.welcome__barra {
+  position: absolute;
+  z-index: 3;
+  left: var(--edge);
+  right: var(--edge);
+  bottom: calc(var(--edge) + env(safe-area-inset-bottom, 0px));
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: end;
+  gap: 1rem;
+}
+
+/* Redes con su nombre al lado, para que se lean aunque no se reconozca el ícono */
+.welcome__redes {
+  justify-self: start;
+  display: flex;
+  align-items: center;
+  gap: 1.6rem;
+}
+
+.welcome__red {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  transition: color .25s, transform .25s;
+}
+
+.welcome__red:hover {
+  color: var(--accent-text);
+  transform: translateY(-2px);
+}
+
+.welcome__red svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+
+.welcome__scroll {
+  justify-self: center;
+  padding: .25rem .5rem 0;
+  cursor: pointer;
+}
+
+.welcome__scroll-linea {
+  display: block;
+  width: 2px;
+  height: 2.6rem;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--line);
+}
+
+.welcome__scroll-linea::after {
+  content: "";
+  display: block;
+  width: 100%;
+  height: 40%;
+  border-radius: 2px;
+  background-color: var(--accent);
+  animation: welcome-gotear 2s var(--ease) infinite;
+}
+
+/* Contactame: botón lleno, lo más fuerte de la barra */
+.welcome__contacto {
+  justify-self: end;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .9rem 1.5rem;
+  border-radius: 999px;
+  background-color: var(--fg);
+  color: var(--bg);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: background-color .25s, color .25s;
+}
+
+.welcome__contacto span {
+  font-size: 1rem;
+  font-weight: 500;
+  transition: transform .3s var(--ease);
+}
+
+.welcome__contacto:hover {
+  background-color: var(--accent);
+  color: #FDF0D5;
+}
+
+.welcome__contacto:hover span {
+  transform: translateX(3px);
+}
+
+.welcome__red:focus-visible,
+.welcome__scroll:focus-visible,
+.welcome__contacto:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------- Estado inicial: el logo armado, grande y centrado ---------- */
+.welcome__lienzo--compacto .welcome__linea {
+  left: calc(50cqi + (var(--x1) - 35.25) * var(--u));
+  width: calc((var(--x2) - var(--x1)) * var(--u));
+  top: calc(46cqb + (var(--ly) - 16) * var(--u));
+}
+
+.welcome__lienzo--compacto .welcome__guion {
+  left: calc(50cqi - 8.75 * var(--u));
+  top: calc(46cqb - 15.97 * var(--u));
+  height: calc(31.95 * var(--u));
+  transform: rotate(20.1deg);
+}
+
+.welcome__lienzo--compacto .welcome__nombre {
+  opacity: 0;
+  transform: translateX(-1.5rem);
+  transition: none;
+}
+
+.welcome__lienzo--compacto .welcome__indice-link {
+  opacity: 0;
+  transition: none;
+}
+
+/* ---------- Celular: "Al pulgar". La D con el nombre arriba, la F con el menú abajo ---------- */
+@container (max-width: 560px) {
+  .welcome__lienzo { --u: min(.86cqi, 1.6cqb); }
+
   .welcome__titulo {
-    color: var(--negro);
-    font-size: 1em;
-  }
-  .welcome__subtitulo {
-    color: var(--color-secundario);
-    font-size: 1em;
-  }
-  
-  .welcome__fondo {
-    justify-self: center;
-    width: 90%;
-    max-width: 40em;
-
+    font-size: 7.4cqi;
+    letter-spacing: .08em;
   }
 
-  .welcome__redes{
-    padding: 0 8%;
-    position: absolute;
-    right: 0rem;
-    bottom: 3.1rem;
-    
-
-    display: flex;
-    flex-flow: row;
-    align-self: center;
-    justify-self: center;
+  .welcome__nombre {
+    left: calc(var(--edge) + 3%);
+    right: 26%;
+    top: 15%;
+    bottom: 61%;
+    gap: 1.6cqb;
   }
 
-  .redes__svg{
-    fill: var(--color-terciario);
-    margin-left: 1rem;
-    width: 3vw;
-    height: 6vh;
-    min-width: 2rem;
-    min-height: 2rem;
+  .welcome__nombre .titulo-rotativo {
+    font-size: .76rem;
+    letter-spacing: .12em;
   }
 
-  .redes__svg:hover{ 
-    fill: var(--color-secundario);
+  .welcome__linea--d1,
+  .welcome__linea--d2 {
+    left: var(--edge);
+    width: 74%;
+  }
+  .welcome__linea--d1 { top: 15%; }
+  .welcome__linea--d2 { top: 39%; }
+
+  .welcome__linea--d3,
+  .welcome__linea--d4 {
+    left: 72%;
+    width: calc(28% - var(--edge));
+  }
+  .welcome__linea--d3 { top: 23%; }
+  .welcome__linea--d4 { top: 31%; }
+
+  .welcome__guion {
+    left: 80%;
+    top: 44%;
+    height: 14%;
+    transform: rotate(20deg);
   }
 
-  @media (max-width: 550px) {
-    .welcome {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 1.5em;
-    }
+  .welcome__linea--f1 { top: 62%; --largo: 60%; }
+  .welcome__linea--f2 { top: 71%; --largo: 44%; }
+  .welcome__linea--f3 { top: 80%; --largo: 28%; }
 
-    .welcome__textos {
-      text-align: center;
-      font-size: 10vw;
-      gap: .5em;
-    }
+  /* Área táctil más grande para los botones del menú */
+  .welcome__indice-link {
+    font-size: .8rem;
+    padding-block: .55rem;
+    translate: 0 calc(-100% - .1rem);
+  }
+  .welcome__indice-link--1 { top: 62%; }
+  .welcome__indice-link--2 { top: 71%; }
+  .welcome__indice-link--3 { top: 80%; }
+
+  /* En celular las redes quedan solo con el ícono para que entre el botón */
+  .welcome__red-nombre {
+    display: none;
   }
 
-  @media (max-width: 425px) {
-    .welcome {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 2.5em;
-    }
+  .welcome__redes {
+    gap: 1.1rem;
+  }
 
-    .welcome__textos {
-      text-align: center;
-      font-size: 10vw;
-      gap: .5em;
-    }
-  } 
+  .welcome__contacto {
+    padding: .75rem 1.15rem;
+    font-size: .74rem;
+  }
+}
+
+@keyframes welcome-crecer {
+  from { transform: scaleX(0); }
+}
+
+@keyframes welcome-cortar {
+  from { clip-path: inset(0 0 100% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes welcome-aparecer {
+  from { opacity: 0; }
+}
+
+@keyframes welcome-gotear {
+  from { transform: translateY(-100%); }
+  to { transform: translateY(260%); }
+}

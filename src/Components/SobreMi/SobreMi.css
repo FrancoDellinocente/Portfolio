@@ -1,67 +1,278 @@
-.sobremi{
-    position: relative;
-    height: auto;
-    padding: 2% 8%;
+/* Sección Sobre mí: concepto "Relato". Ver DESIGN.md, sección 16. */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: 4rem;
+.sobremi {
+  position: relative;
+  display: grid;
+  gap: clamp(2.25rem, 5vw, 4.5rem);
+  padding: clamp(4rem, 9vw, 7rem) clamp(16px, 5.5vw, 72px);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  hyphens: none;
 }
 
-.sobremi__titulo{
-    justify-content: center;
-    text-align: center;
-    font-family: var(--tipo-principal);
-    font-size: 3em;
-    z-index: 1;
-    color: var(--color-secundario);
+/* Las definiciones de los filtros no ocupan lugar (con display: none dejarían de funcionar) */
+.sobremi__filtros {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
 }
 
-.sobremi__info{
-    display: flex;
-    flex-flow: row;
-    align-items: center;
-    justify-content: space-around;
-    
+.sobremi__cabecera {
+  display: grid;
+  gap: .8rem;
 }
 
-.info__texto{
-    max-width: 40%;
-
-    color: var(--negro);
-    font-family: var(--tipo-secundaria);
-    font-weight: bold;
-    font-size: 1.3em;
-    hyphens: none;
+.sobremi__antetitulo {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-
-
-.info__imagen{
-    width: auto;
-    height: auto;
-    border-radius: 2em;
+.sobremi__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: .14em;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
-@media (max-width: 768px) {
-    .sobremi__info{
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: space-around; 
-        gap: 1em;
-    }
+.sobremi__contenido {
+  display: grid;
+  grid-template-columns: minmax(0, .62fr) minmax(0, 1.38fr);
+  gap: clamp(1.75rem, 6vw, 6rem);
+  align-items: start;
+}
 
-    .info__texto{
-        max-width: 100%;
-    
-        color: var(--negro);
-        font-family: var(--tipo-secundaria);
-        font-weight: bold;
-        font-size: 1em;
-        overflow: hidden;
-    
-    }
+/* ---------- Columna fija: foto, barra de lectura y capítulo actual ---------- */
+.sobremi__lateral {
+  position: sticky;
+  top: 8rem;
+  display: grid;
+  gap: .9rem;
+  justify-items: start;
+}
+
+.sobremi__marco {
+  width: min(100%, 250px);
+  aspect-ratio: 4 / 5;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: var(--surface);
+}
+
+.sobremi__foto {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+  filter: var(--duo);
+}
+
+.sobremi__barra {
+  position: relative;
+  display: block;
+  width: min(100%, 250px);
+  height: var(--lw);
+  border-radius: 99px;
+  background-color: var(--line);
+  overflow: hidden;
+}
+
+.sobremi__barra::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 99px;
+  background-color: var(--accent);
+  transform-origin: left;
+  transform: scaleX(var(--avance, 1));
+  transition: transform .2s linear;
+}
+
+.sobremi__capitulo {
+  min-height: 1.3em;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* ---------- Relato ---------- */
+.sobremi__relato {
+  display: grid;
+  gap: clamp(3.5rem, 9vw, 8.5rem);
+  padding-bottom: clamp(1rem, 5vw, 4rem);
+}
+
+.sobremi__parrafo {
+  max-width: 30ch;
+  font-size: clamp(1.3rem, 2.5vw, 2.05rem);
+  font-weight: 400;
+  line-height: 1.4;
+  text-wrap: pretty;
+}
+
+/* Las palabras arrancan apagadas solo si el script está activo (sin JS se lee todo) */
+.sobremi--animado .sobremi__palabra {
+  color: var(--faint);
+  transition: color .35s ease;
+}
+
+.sobremi--animado .sobremi__palabra--on {
+  color: var(--fg);
+}
+
+.sobremi__clave {
+  background-image: linear-gradient(var(--accent), var(--accent));
+  background-repeat: no-repeat;
+  background-position: 0 92%;
+  background-size: 100% 3px;
+  transition: background-size .7s var(--ease);
+}
+
+.sobremi--animado .sobremi__clave {
+  background-size: 0% 3px;
+}
+
+.sobremi--animado .sobremi__clave--on {
+  background-size: 100% 3px;
+}
+
+/* ---------- Habilidades adentro de una D ----------
+   Como en Proyectos: a la derecha queda libre el ancho de las líneas cortas más un margen */
+.sobremi__dbox {
+  position: relative;
+  padding:
+    clamp(1.6rem, 3.4vw, 2.75rem)
+    calc(10% + clamp(1.25rem, 2.5vw, 2rem))
+    clamp(1.6rem, 3.4vw, 2.75rem)
+    0;
+}
+
+.sobremi__d {
+  position: absolute;
+  height: var(--lw);
+  border-radius: 99px;
+  background-color: var(--fg);
+  transform-origin: left;
+}
+
+.sobremi__d--arriba { top: 0; left: 0; right: 5%; }
+.sobremi__d--abajo { bottom: 0; left: 0; right: 5%; }
+.sobremi__d--corta-1,
+.sobremi__d--corta-2 { right: 0; width: 10%; }
+.sobremi__d--corta-1 { top: 36%; }
+.sobremi__d--corta-2 { top: 64%; }
+
+.sobremi__dbox--dibujada .sobremi__d--arriba,
+.sobremi__dbox--dibujada .sobremi__d--abajo {
+  animation: sobremi-linea .65s var(--ease) backwards;
+}
+
+.sobremi__dbox--dibujada .sobremi__d--corta-1,
+.sobremi__dbox--dibujada .sobremi__d--corta-2 {
+  animation: sobremi-linea .4s var(--ease) .28s backwards;
+}
+
+.sobremi__dbox--dibujada .sobremi__area {
+  animation: sobremi-entra .55s var(--ease) backwards;
+}
+
+.sobremi__dbox--dibujada .sobremi__area:nth-child(2) { animation-delay: 60ms; }
+.sobremi__dbox--dibujada .sobremi__area:nth-child(3) { animation-delay: 120ms; }
+
+.sobremi__dbox-cabecera {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.sobremi__nota {
+  font-size: .85rem;
+  color: var(--muted);
+}
+
+.sobremi__nota span {
+  color: var(--fg);
+  font-weight: 500;
+}
+
+.sobremi__areas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.25rem, 3vw, 2.5rem);
+}
+
+.sobremi__area {
+  display: grid;
+  gap: .75rem;
+  align-content: start;
+}
+
+.sobremi__lista {
+  display: grid;
+  gap: .4rem;
+}
+
+.sobremi__habilidad {
+  font-size: 1.02rem;
+  color: var(--muted);
+}
+
+.sobremi__habilidad--diaria {
+  color: var(--accent-text);
+  font-weight: 500;
+}
+
+@keyframes sobremi-linea {
+  from { transform: scaleX(0); }
+}
+
+@keyframes sobremi-entra {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+
+/* ---------- Celular: una columna; la foto queda arriba del texto y no fija,
+   así que la barra de lectura y el capítulo no se muestran ---------- */
+@media (max-width: 760px) {
+  .sobremi__contenido {
+    grid-template-columns: minmax(0, 1fr);
   }
+
+  .sobremi__lateral {
+    position: static;
+  }
+
+  .sobremi__marco {
+    width: 160px;
+  }
+
+  .sobremi__barra,
+  .sobremi__capitulo {
+    display: none;
+  }
+
+  .sobremi__areas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .sobremi__dbox {
+    padding-right: calc(12% + 1rem);
+  }
+
+  .sobremi__d--corta-1,
+  .sobremi__d--corta-2 {
+    width: 12%;
+  }
+}

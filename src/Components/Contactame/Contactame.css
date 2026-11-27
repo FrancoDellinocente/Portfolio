@@ -1,85 +1,449 @@
-.contactame{
-    position: relative;
-    height: auto;
-    padding: 8% 8%;
+/* Sección Contacto: concepto "Formulario en la D". Ver DESIGN.md, sección 17. */
 
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: space-evenly;
-    gap: 4rem;
+/* Es la última sección: ocupa al menos una pantalla. Si no, nunca llega arriba de todo
+   y el menú no la marca como actual. */
+.contacto {
+  display: grid;
+  align-content: center;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: clamp(4rem, 9vw, 7rem) clamp(16px, 5.5vw, 72px);
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.6;
+  hyphens: none;
 }
 
-.contactame__titulo{
-    justify-content: center;
-    text-align: center;
-    font-family: var(--tipo-principal);
-    font-size: 3em;
-    z-index: 1;
-    color: var(--color-secundario);
+.contacto__contenido {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 6vw, 5.5rem);
+  align-items: start;
 }
 
-.contactame__form{
-    width: 100%;
-    height: auto;
-
-    background-color: var(--color-terciario);
-    border-radius: 1em;
-    padding: 5% 5%;
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    gap: 1em;
+/* ---------- Invitación y canales ---------- */
+.contacto__invitacion {
+  display: grid;
+  gap: 1.4rem;
+  align-content: start;
 }
 
-
-.form__section{
-    width: 100%;
-
-    display: flex;  
-    flex-direction: column;
-    flex-wrap: wrap;
-    align-items: left;
-    justify-content: space-evenly;
-    gap: .5em
+.contacto__cabecera {
+  display: grid;
+  gap: .8rem;
 }
 
-.form__namedata{
-    color: var(--color-principal);
-    font-family: var(--tipo-secundaria);
-    font-weight: bold;
-    font-size: 1em;
+.contacto__antetitulo,
+.contacto__etiqueta {
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  line-height: 1.3;
+  text-transform: uppercase;
+  color: var(--muted);
 }
 
-.form__data{
-    border-bottom: var(--color-principal) solid .1vw;
-    color: var(--color-principal);
-    font-family: var(--tipo-secundaria);
-    font-size: .9em;
+.contacto__titulo {
+  font-family: var(--font-display);
+  font-size: clamp(1.9rem, 4.6vw, 3.4rem);
+  font-weight: 300;
+  letter-spacing: .14em;
+  line-height: 1.05;
+  text-transform: uppercase;
 }
 
-.form__dataarea{
-    border: var(--color-principal) solid .1vw;
-    color: var(--color-principal);
-    font-family: var(--tipo-secundaria);
-    font-size: .9em;
+.contacto__bajada {
+  max-width: 28ch;
+  font-size: clamp(1.2rem, 2.2vw, 1.7rem);
+  font-weight: 500;
+  line-height: 1.3;
+  text-wrap: balance;
 }
 
-.form__button{
-    font-family: var(--tipo-secundaria);
-    font-weight: bold;
-    background-color: var(--color-terciario);
-    color: var(--color-principal);
-    padding: 1em 2em;
-    border: .1em solid var(--color-principal);
-    border-radius: .5em;
-    margin-top: 2em;
+.contacto__bajada:focus {
+  outline: none;
 }
 
-.form__button:hover{
-    background-color: var(--color-secundario);
-    color: var(--color-principal);
-    border: .1em solid var(--color-secundario);
+.contacto__texto {
+  max-width: 52ch;
+  color: var(--muted);
+}
+
+.contacto__texto strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Estado con el guión rojo, como "Trabajo actual" en Proyectos */
+.contacto__estado {
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  justify-self: start;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+
+.contacto__estado::before {
+  content: "";
+  width: 3px;
+  height: 1.1rem;
+  border-radius: 3px;
+  background-color: var(--accent);
+  transform: rotate(20deg);
+}
+
+.contacto__canales {
+  display: grid;
+}
+
+/* Cada canal es una fila con una raya de 2 px que se pone roja al pasar el mouse */
+.contacto__canal {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .9rem;
+  padding: .9rem 0;
+}
+
+.contacto__canal::before,
+.contacto__canal::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--line);
+}
+
+.contacto__canal::before {
+  z-index: 1;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+
+.contacto__canal:hover::before,
+.contacto__canal:focus-visible::before {
+  transform: scaleX(1);
+}
+
+.contacto__canal:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+.contacto__icono {
+  width: 1.25rem;
+  height: 1.25rem;
+}
+
+.contacto__canal-nombre {
+  display: block;
+  font-weight: 600;
+}
+
+.contacto__canal-detalle {
+  display: block;
+  font-size: .84rem;
+  color: var(--muted);
+}
+
+.contacto__flecha {
+  color: var(--accent-text);
+  transition: transform .35s var(--ease);
+}
+
+.contacto__canal:hover .contacto__flecha {
+  transform: translateX(4px);
+}
+
+/* ---------- Formulario adentro de la D ----------
+   Como en Proyectos: a la derecha queda libre el ancho de las líneas cortas más un margen */
+.contacto__dbox {
+  position: relative;
+  padding:
+    clamp(1.6rem, 3.4vw, 2.75rem)
+    calc(10% + clamp(1.25rem, 2.5vw, 2rem))
+    clamp(1.6rem, 3.4vw, 2.75rem)
+    0;
+}
+
+.contacto__d {
+  position: absolute;
+  height: var(--lw);
+  border-radius: 99px;
+  background-color: var(--fg);
+  transform-origin: left;
+}
+
+.contacto__d--arriba { top: 0; left: 0; right: 5%; }
+.contacto__d--abajo { bottom: 0; left: 0; right: 5%; }
+.contacto__d--corta-1,
+.contacto__d--corta-2 { right: 0; width: 10%; }
+.contacto__d--corta-1 { top: 36%; }
+.contacto__d--corta-2 { top: 64%; }
+
+.contacto__form {
+  display: grid;
+  gap: 1.4rem;
+}
+
+.contacto__fila {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.4rem 1.75rem;
+}
+
+.contacto__campo {
+  display: grid;
+  gap: .25rem;
+  min-width: 0;
+}
+
+.contacto__entrada {
+  width: 100%;
+  padding: .45em 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: 400 1.05rem/1.5 var(--font-body);
+  hyphens: none;
+  outline: none;
+  resize: vertical;
+}
+
+.contacto__entrada::placeholder {
+  color: var(--faint);
+}
+
+.contacto__raya {
+  position: relative;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--line);
+}
+
+.contacto__raya::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .5s var(--ease);
+}
+
+.contacto__campo:focus-within .contacto__raya::after,
+.contacto__campo--error .contacto__raya::after {
+  transform: scaleX(1);
+}
+
+.contacto__error {
+  font-size: .82rem;
+  color: var(--accent-text);
+}
+
+.contacto__error:empty {
+  display: none;
+}
+
+/* Motivo: botones de opción con forma de píldora */
+.contacto__motivos {
+  display: grid;
+  gap: .6rem;
+  min-width: 0;
+}
+
+.contacto__motivos legend {
+  margin-bottom: .6rem;
+}
+
+.contacto__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+
+.contacto__chip {
+  position: relative;
+  display: inline-flex;
+}
+
+.contacto__chip input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.contacto__chip span {
+  padding: .42em 1em;
+  border: 1.5px solid var(--line);
+  border-radius: 999px;
+  font-size: .9rem;
+  font-weight: 500;
+  line-height: 1.3;
+  transition: background-color .25s, color .25s, border-color .25s;
+}
+
+.contacto__chip:hover span {
+  border-color: var(--fg);
+}
+
+.contacto__chip input:checked + span {
+  background-color: var(--fg);
+  border-color: var(--fg);
+  color: var(--bg);
+}
+
+.contacto__chip input:focus-visible + span {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.contacto__fallo {
+  font-size: .9rem;
+  color: var(--accent-text);
+}
+
+.contacto__pie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 1.25rem;
+}
+
+.contacto__respuesta {
+  font-size: .86rem;
+  color: var(--muted);
+}
+
+.contacto__enviar {
+  padding: .95rem 1.5rem;
+  font-size: .74rem;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.contacto__enviar--enviando {
+  background-color: var(--accent);
+  color: #FDF0D5;
+  cursor: progress;
+}
+
+.contacto__enviar--enviando span {
+  animation: contacto-latido .7s ease-in-out infinite;
+}
+
+/* ---------- Envío confirmado ---------- */
+.contacto__gracias {
+  display: grid;
+  gap: .9rem;
+  justify-items: start;
+  align-content: center;
+  min-height: 18rem;
+}
+
+.contacto__guion {
+  width: var(--lw);
+  height: 2.9rem;
+  border-radius: 99px;
+  background-color: var(--accent);
+  transform: rotate(20deg);
+  animation: contacto-guion .5s var(--ease) backwards;
+}
+
+.contacto__otro {
+  padding: .5em 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  color: var(--muted);
+  font: 600 .72rem/1 var(--font-body);
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.contacto__otro:hover {
+  border-bottom-color: currentColor;
+  color: var(--accent-text);
+}
+
+/* ---------- Entrada al llegar a la sección ---------- */
+.contacto--visible .contacto__entra {
+  animation: contacto-entra .7s var(--ease) backwards;
+  animation-delay: var(--retraso, 0ms);
+}
+
+.contacto--visible .contacto__d--arriba,
+.contacto--visible .contacto__d--abajo {
+  animation: contacto-linea .65s var(--ease) .15s backwards;
+}
+
+.contacto--visible .contacto__d--corta-1,
+.contacto--visible .contacto__d--corta-2 {
+  animation: contacto-linea .4s var(--ease) .4s backwards;
+}
+
+.contacto--visible .contacto__form > *,
+.contacto--visible .contacto__fila > * {
+  animation: contacto-entra .6s var(--ease) backwards;
+}
+
+.contacto--visible .contacto__form > :nth-child(2) { animation-delay: 60ms; }
+.contacto--visible .contacto__form > :nth-child(3) { animation-delay: 120ms; }
+.contacto--visible .contacto__form > :nth-child(4) { animation-delay: 180ms; }
+.contacto--visible .contacto__form > :nth-child(5) { animation-delay: 240ms; }
+
+@keyframes contacto-entra {
+  from { opacity: 0; transform: translateX(-14px); }
+}
+
+@keyframes contacto-linea {
+  from { transform: scaleX(0); }
+}
+
+@keyframes contacto-guion {
+  from { clip-path: inset(0 0 100% 0); }
+}
+
+@keyframes contacto-latido {
+  50% { transform: translateX(4px); }
+}
+
+/* ---------- Celular: una columna y el formulario a todo el ancho ----------
+   Sin las líneas cortas de la D: en pantallas chicas solo restan lugar */
+@media (max-width: 760px) {
+  .contacto__contenido,
+  .contacto__fila {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contacto__dbox {
+    padding-right: 0;
+  }
+
+  .contacto__d--arriba,
+  .contacto__d--abajo {
+    right: 0;
+  }
+
+  .contacto__d--corta-1,
+  .contacto__d--corta-2 {
+    display: none;
+  }
 }

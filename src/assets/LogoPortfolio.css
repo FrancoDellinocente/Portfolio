@@ -1,0 +1,45 @@
+.logo-fd {
+  overflow: visible;
+}
+
+.logo-fd__trazo {
+  fill: none;
+  stroke: currentColor;
+  stroke-linecap: round;
+  stroke-dasharray: 1 1;
+  stroke-dashoffset: 0;
+}
+
+.logo-fd__trazo--s {
+  stroke: var(--accent);
+  /* El giro es sobre el centro del guión (26.5, 16 del viewBox) */
+  transform-box: view-box;
+  transform-origin: 26.5px 16px;
+}
+
+/* Animación Corte: el guión corta primero y desde él nacen la F hacia la izquierda y la D hacia la derecha */
+.logo-fd--animado .logo-fd__trazo--s {
+  animation: logo-dibujar .45s var(--ease) both;
+}
+
+.logo-fd--animado .logo-fd__trazo--f {
+  animation: logo-dibujar-inverso .7s var(--ease) both;
+  animation-delay: calc(330ms + var(--orden) * 70ms);
+}
+
+.logo-fd--animado .logo-fd__trazo--d {
+  animation: logo-dibujar .7s var(--ease) both;
+  animation-delay: calc(330ms + var(--orden) * 70ms);
+}
+
+@keyframes logo-dibujar {
+  from { stroke-dashoffset: 1; opacity: 0; }
+  6% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}
+
+@keyframes logo-dibujar-inverso {
+  from { stroke-dashoffset: -1; opacity: 0; }
+  6% { opacity: 1; }
+  to { stroke-dashoffset: 0; opacity: 1; }
+}

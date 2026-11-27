@@ -1,0 +1,51 @@
+/* Botón de idioma. Ver DESIGN.md, sección 18. */
+
+.boton-idioma {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  height: 1.35rem;
+  color: var(--muted);
+  font-family: var(--font-body);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .14em;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.boton-idioma__codigo {
+  transition: color .25s;
+}
+
+/* Corrige el espacio que deja el letter-spacing a la derecha de cada código */
+.boton-idioma__codigo {
+  margin-right: -.14em;
+}
+
+.boton-idioma__codigo--activo {
+  color: var(--fg);
+}
+
+.boton-idioma:hover .boton-idioma__codigo:not(.boton-idioma__codigo--activo) {
+  color: var(--accent-text);
+}
+
+.boton-idioma__guion {
+  width: 2px;
+  height: .95rem;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform: rotate(20deg);
+  transition: transform .55s var(--ease);
+}
+
+.boton-idioma:hover .boton-idioma__guion {
+  transform: rotate(200deg);
+}
+
+.boton-idioma:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 4px;
+}

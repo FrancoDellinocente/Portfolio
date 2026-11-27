@@ -1,13 +1,35 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/LogoFondoPortfolio.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <!-- Tema e idioma: aplica la elección manual guardada antes del primer pintado; sin elección, manda el dispositivo (ver DESIGN.md) -->
+    <script>
+      try {
+        var tema = localStorage.getItem('tema');
+        if (tema === 'light' || tema === 'dark') document.documentElement.dataset.theme = tema;
+      } catch (e) {}
+      // Idioma: misma lógica que idiomaInicial() en src/utils/preferencias.js
+      (function () {
+        var idioma = null;
+        try { idioma = localStorage.getItem('idioma'); } catch (e) {}
+        if (idioma !== 'es' && idioma !== 'en') {
+          idioma = 'en';
+          var lista = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+          for (var i = 0; i < lista.length; i++) {
+            var base = String(lista[i]).toLowerCase().slice(0, 2);
+            if (base === 'es' || base === 'en') { idioma = base; break; }
+          }
+        }
+        document.documentElement.lang = idioma;
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <!-- Tipografia -->
-    <link href="https://api.fontshare.com/v2/css?f[]=hind@400,300,500,600,1,700&f[]=khand@700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500&family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
     <title>Franco Dellinocente</title>
   </head>
   <body>

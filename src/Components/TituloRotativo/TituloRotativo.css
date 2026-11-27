@@ -1,0 +1,58 @@
+.titulo-rotativo {
+  font-family: var(--font-body);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.titulo-rotativo__visible {
+  position: relative;
+  display: inline-grid;
+}
+
+.titulo-rotativo__texto {
+  grid-area: 1 / 1;
+  white-space: nowrap;
+}
+
+/* El texto viejo se borra y el nuevo aparece a medida que pasa el guión */
+.titulo-rotativo__texto--sale {
+  animation: titulo-borrar .8s var(--ease) forwards;
+}
+
+.titulo-rotativo__texto--entra {
+  animation: titulo-revelar .8s var(--ease) both;
+}
+
+.titulo-rotativo__corte {
+  position: absolute;
+  top: -.35em;
+  bottom: -.35em;
+  left: 0;
+  width: 2px;
+  border-radius: 2px;
+  background: var(--accent);
+  transform: rotate(20deg);
+  opacity: 0;
+  pointer-events: none;
+  animation: titulo-cruzar .8s var(--ease);
+}
+
+@keyframes titulo-borrar {
+  from { clip-path: inset(0 0 0 0); }
+  to { clip-path: inset(0 0 0 100%); }
+}
+
+@keyframes titulo-revelar {
+  from { clip-path: inset(0 100% 0 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+@keyframes titulo-cruzar {
+  0% { left: 0; opacity: 0; }
+  12%, 88% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}

@@ -1,88 +1,188 @@
-.navbar{
-    position:fixed;
-    width: 100%;
-    background-color: var(--color-terciario);
-    z-index: 2;
-    padding: 0 8%;
+/* Menú superior. Ver DESIGN.md, sección 8. */
 
-    display: flex;
-    flex-flow: row wrap;
-    align-items: center;
-    justify-content: space-between;
+.navbar {
+  --edge: clamp(14px, 3.4vw, 44px);
+
+  position: fixed;
+  z-index: 100;
+  top: 0;
+  left: 0;
+  right: 0;
+  color: var(--fg);
+  font-family: var(--font-body);
+  line-height: 1.5;
+  hyphens: none;
+  /* Oculto (y fuera del orden de tabulación) hasta que se baja un poco */
+  visibility: hidden;
+  transform: translateY(-105%);
+  transition: transform .45s var(--ease), visibility 0s linear .45s;
 }
 
-
-.navbar__logo{
-   height: 6em;
-   width: 6em;
-   display: flex;
-   align-items: center;
-   
+.navbar--visible {
+  visibility: visible;
+  transform: none;
+  transition: transform .45s var(--ease), visibility 0s;
 }
 
-.logo__svg{
-    stroke: var(--color-principal);
+.navbar__barra {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.15rem var(--edge);
+  padding-top: calc(1.15rem + env(safe-area-inset-top, 0px));
+  border-bottom: 1px solid var(--line);
+  background-color: var(--bg);
 }
 
-.logo__svg:hover{
-    stroke: var(--color-secundario);
+.navbar__logo {
+  width: 3.6rem;
+  color: var(--fg);
 }
 
-.navbar__buttons{
-    height: 100%;
-    display: flex;
-    flex-flow: row nowrap;
-    align-items: center;
-    justify-content: flex-end;
-    cursor: pointer;
+/* El margen derecho separa los links del idioma y el tema, para que no se lean como un link más */
+.navbar__nav {
+  margin-left: auto;
+  margin-right: clamp(1rem, 3vw, 2.75rem);
 }
 
-
-
-.buttons__button:hover{
-    background-color:var(--color-secundario);
+.navbar__links {
+  display: flex;
+  gap: clamp(1rem, 2.6vw, 2.2rem);
 }
 
-.button__link{
-    padding: 2.3em 2em;
-
-    color: var(--color-principal);
-    font-family: var(--tipo-secundaria);
-    font-weight: 700;
+.navbar__link {
+  position: relative;
+  padding-block: .3rem;
+  font-size: .78rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  cursor: pointer;
 }
 
-.navbar__buttonmovile{
+/* Subrayado rojo que crece en hover y queda fijo en la sección actual */
+.navbar__link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .35s var(--ease);
+}
+
+.navbar__link:hover::after,
+.navbar__link--activo::after {
+  transform: scaleX(1);
+}
+
+.navbar__acciones {
+  display: flex;
+  align-items: center;
+  gap: clamp(1rem, 2.6vw, 2.2rem);
+}
+
+/* Botón de menú: las tres líneas de la F */
+.navbar__menu {
+  display: none;
+  position: relative;
+  width: 1.6rem;
+  height: 1.2rem;
+  cursor: pointer;
+}
+
+.navbar__menu span {
+  position: absolute;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background-color: currentColor;
+  transition: width .35s var(--ease), background-color .25s;
+}
+
+.navbar__menu span:nth-child(1) { top: 0; width: 100%; }
+.navbar__menu span:nth-child(2) { top: calc(50% - 1px); width: 55%; }
+.navbar__menu span:nth-child(3) { bottom: 0; width: 25%; }
+
+.navbar--abierto .navbar__menu span {
+  width: 100%;
+  background-color: var(--accent);
+}
+
+/* Panel de celular */
+.navbar__panel {
+  display: none;
+}
+
+.navbar__logo:focus-visible,
+.navbar__link:focus-visible,
+.navbar__menu:focus-visible,
+.navbar__panel-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 560px) {
+  .navbar__nav {
     display: none;
-    cursor: pointer;
-}
-
-.buttonmovile__svg{
-    fill: var(--color-principal);
-    height: 2em;
-}
-
-  @media (max-width: 852px) {
-
-    .navbar__buttons{
-        display: flex;
-        width: 100%;
-        height: 0vh;
-        flex-direction: column;
-        overflow: hidden;
-        opacity: 0;
-        transition: all .5s ease;
-    }
-
-    .navbar__buttons.isActive{
-        display: flex;
-        width: 100%;
-        height: 50vh;
-        flex-direction: column;
-        justify-content: center;
-        opacity: 1;
-    }
-
-    .navbar__buttonmovile{
-        display: block;
-    }
   }
+
+  .navbar__menu {
+    display: block;
+  }
+
+  .navbar__panel {
+    position: fixed;
+    z-index: 1;
+    inset: 0;
+    display: grid;
+    align-content: center;
+    gap: 1.6rem;
+    padding: 5.5rem var(--edge) var(--edge);
+    background-color: var(--bg);
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: opacity .35s, transform .35s var(--ease), visibility 0s linear .35s;
+  }
+
+  .navbar--abierto .navbar__panel {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity .35s, transform .35s var(--ease), visibility 0s;
+  }
+
+  .navbar__panel-link {
+    display: grid;
+    gap: .5rem;
+    font-family: var(--font-display);
+    font-size: 7.5vw;
+    font-weight: 300;
+    letter-spacing: .14em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+
+  .navbar__panel-link::after {
+    content: "";
+    width: var(--largo);
+    height: var(--lw);
+    border-radius: 99px;
+    background-color: var(--fg);
+    transition: background-color .25s;
+  }
+
+  .navbar__panel-link:hover::after,
+  .navbar__panel-link.active::after {
+    background-color: var(--accent);
+  }
+}

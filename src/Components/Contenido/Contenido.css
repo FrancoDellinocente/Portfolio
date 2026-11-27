@@ -1,0 +1,278 @@
+/* Contenido que falta: recuadro punteado rojo */
+.pendiente {
+  display: inline-block;
+  padding: 0 .4rem;
+  border: 1.5px dashed var(--accent);
+  border-radius: 6px;
+  color: var(--accent-text);
+  font-size: .92em;
+  line-height: 1.5;
+}
+
+/* Imagen, video o su reserva */
+.media {
+  aspect-ratio: 16 / 10;
+  max-width: 100%;
+  border-radius: 14px;
+}
+
+.media--pendiente {
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+  border: 1.5px dashed var(--line);
+  background-color: var(--surface);
+  text-align: center;
+}
+
+.media--pendiente span {
+  max-width: 24ch;
+  font-size: .85rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.media--pendiente svg {
+  width: 2rem;
+  height: 2rem;
+  margin: 0 auto .5rem;
+  color: var(--muted);
+}
+
+video.media {
+  background-color: var(--surface);
+}
+
+/* Imagen o video que se amplía en el visor */
+.media-ampliable {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+}
+
+.media-ampliable--imagen {
+  overflow: hidden;
+  border-radius: 14px;
+  cursor: zoom-in;
+}
+
+.media-ampliable--imagen .media {
+  transition: transform .6s var(--ease);
+}
+
+.media-ampliable--imagen:hover .media {
+  transform: scale(1.03);
+}
+
+/* Recorte: muestra solo la parte que importa de una captura grande */
+.media-ampliable--recorte {
+  aspect-ratio: 4 / 3.4;
+  border: 1px solid var(--line);
+  background-color: var(--surface);
+}
+
+.media-ampliable--recorte .media {
+  height: 100%;
+  aspect-ratio: auto;
+  border-radius: 0;
+  object-fit: cover;
+  object-position: var(--rx, 50%) var(--ry, 50%);
+  transform: scale(var(--rzoom, 1));
+  transform-origin: var(--rx, 50%) var(--ry, 50%);
+}
+
+.media-ampliable--recorte:hover .media {
+  transform: scale(calc(var(--rzoom, 1) * 1.05));
+}
+
+.media-ampliable__icono {
+  position: absolute;
+  top: .7rem;
+  right: .7rem;
+  display: grid;
+  place-items: center;
+  width: 2.3rem;
+  height: 2.3rem;
+  border-radius: 999px;
+  background-color: rgba(0, 48, 73, .78);
+  color: #FDF0D5;
+  opacity: .9;
+  cursor: pointer;
+  transition: background-color .25s, opacity .25s, transform .3s var(--ease);
+}
+
+.media-ampliable__icono svg {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.media-ampliable:hover .media-ampliable__icono,
+.media-ampliable__icono:hover {
+  opacity: 1;
+  background-color: var(--accent);
+  transform: scale(1.06);
+}
+
+.media-ampliable:focus-visible,
+.media-ampliable__icono:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* Miniaturas de capturas */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: .6rem;
+  width: 100%;
+}
+
+.galeria__enlace {
+  display: block;
+  width: 100%;
+  overflow: hidden;
+  cursor: zoom-in;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  transition: border-color .25s, transform .25s var(--ease);
+}
+
+.galeria__enlace:hover {
+  border-color: var(--fg);
+  transform: translateY(-2px);
+}
+
+.galeria__enlace:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.galeria__imagen {
+  aspect-ratio: 16 / 10;
+}
+
+@media (max-width: 760px) {
+  .galeria {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Logo de una empresa: cuadrado con puntas apenas redondeadas (los logos traen su propio fondo) */
+.logo-empresa {
+  flex-shrink: 0;
+  width: 3.5rem;
+  aspect-ratio: 1;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 0 0 1px var(--line);
+}
+
+/* Píldoras: áreas y tecnologías */
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .4rem;
+}
+
+.pills__item {
+  padding: .3rem .75rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .06em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.pills__item:has(.pendiente) {
+  padding: 0;
+  border: 0;
+}
+
+/* Estado del trabajo; el actual lleva el guión rojo */
+.estado {
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.estado--actual {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  color: var(--accent-text);
+}
+
+.estado--actual::before {
+  content: "";
+  width: 4px;
+  height: 1.05em;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transform: rotate(20deg);
+}
+
+/* Botón principal */
+.boton {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  padding: .75rem 1.2rem;
+  border-radius: 999px;
+  background-color: var(--fg);
+  color: var(--bg);
+  font-size: .82rem;
+  font-weight: 600;
+  letter-spacing: .03em;
+  white-space: nowrap;
+  transition: background-color .25s, color .25s;
+}
+
+.boton:hover {
+  background-color: var(--accent);
+  color: #FDF0D5;
+}
+
+.boton span {
+  transition: transform .3s var(--ease);
+}
+
+.boton:hover span {
+  transform: translateX(3px);
+}
+
+/* Enlace secundario con la línea roja de "Contactame" */
+.enlace-linea {
+  display: inline-flex;
+  align-items: center;
+  gap: .65rem;
+  font-size: .74rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.enlace-linea::before {
+  content: "";
+  width: 1.4rem;
+  height: 2px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  transition: width .35s var(--ease);
+}
+
+.enlace-linea:hover::before {
+  width: 2.5rem;
+}
+
+.boton:focus-visible,
+.enlace-linea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}

@@ -27,3 +27,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Herramienta local para generar las capturas y videos de Manax (los resultados van en public/manax)
+manax-showcase/

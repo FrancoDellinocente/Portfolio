@@ -1,0 +1,256 @@
+/* Visor de imágenes y videos. Siempre oscuro, con el azul de la paleta, para que la imagen resalte en los dos temas. */
+
+.visor {
+  --visor-fondo: rgba(0, 21, 32, .94);
+  --visor-texto: #FDF0D5;
+  --visor-suave: rgba(253, 240, 213, .7);
+  --visor-linea: rgba(253, 240, 213, .22);
+  --visor-rojo: #D62832;
+
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--visor-texto);
+  font-family: var(--font-body);
+  overscroll-behavior: contain;
+}
+
+.visor::backdrop {
+  background-color: var(--visor-fondo);
+  -webkit-backdrop-filter: blur(6px);
+          backdrop-filter: blur(6px);
+  animation: visor-aparece .3s ease-out;
+}
+
+.visor__caja {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  padding:
+    max(.75rem, env(safe-area-inset-top, 0px))
+    max(.75rem, env(safe-area-inset-right, 0px))
+    max(.75rem, env(safe-area-inset-bottom, 0px))
+    max(.75rem, env(safe-area-inset-left, 0px));
+  gap: .75rem;
+  animation: visor-aparece .3s ease-out;
+}
+
+/* En pantalla completa la caja necesita su propio fondo */
+.visor__caja:fullscreen {
+  background-color: #001520;
+}
+
+/* ---------- Barra superior ---------- */
+.visor__barra {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.visor__pie {
+  display: flex;
+  align-items: baseline;
+  gap: .9rem;
+  min-width: 0;
+  padding-left: .4rem;
+  font-size: .88rem;
+  color: var(--visor-suave);
+}
+
+.visor__contador {
+  flex-shrink: 0;
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .16em;
+  color: var(--visor-texto);
+  font-variant-numeric: tabular-nums;
+}
+
+.visor__texto {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.visor__acciones {
+  display: flex;
+  flex-shrink: 0;
+  gap: .45rem;
+}
+
+.visor__boton,
+.visor__flecha {
+  display: grid;
+  place-items: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border: 1.5px solid var(--visor-linea);
+  border-radius: 999px;
+  color: var(--visor-texto);
+  cursor: pointer;
+  transition: background-color .25s, border-color .25s, transform .3s var(--ease);
+}
+
+.visor__boton svg,
+.visor__flecha svg {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.visor__boton:hover,
+.visor__flecha:hover {
+  border-color: var(--visor-rojo);
+  background-color: var(--visor-rojo);
+}
+
+.visor__boton--cerrar:hover {
+  transform: rotate(90deg);
+}
+
+.visor__boton:focus-visible,
+.visor__flecha:focus-visible,
+.visor__miniatura:focus-visible {
+  outline: 2px solid var(--visor-rojo);
+  outline-offset: 3px;
+}
+
+/* ---------- Escenario ---------- */
+.visor__escenario {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  overflow: hidden;
+  padding-inline: clamp(0rem, 5vw, 4.5rem);
+}
+
+.visor__pieza {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  border-radius: 10px;
+  object-fit: contain;
+  animation: visor-pieza .35s var(--ease);
+}
+
+video.visor__pieza {
+  width: min(100%, 1400px);
+  background-color: #000;
+}
+
+.visor__imagen {
+  cursor: zoom-in;
+  transition: transform .35s var(--ease);
+  -webkit-user-select: none;
+          user-select: none;
+}
+
+.visor__imagen--zoom {
+  cursor: zoom-out;
+  transform: scale(var(--zoom));
+  touch-action: none;
+}
+
+.visor__flecha {
+  position: absolute;
+  top: 50%;
+  width: 3rem;
+  height: 3rem;
+  background-color: rgba(0, 21, 32, .55);
+  transform: translateY(-50%);
+}
+
+.visor__flecha--anterior { left: 0; }
+.visor__flecha--siguiente { right: 0; }
+.visor__flecha--anterior:hover { transform: translate(-3px, -50%); }
+.visor__flecha--siguiente:hover { transform: translate(3px, -50%); }
+
+/* ---------- Miniaturas ---------- */
+.visor__miniaturas {
+  display: flex;
+  justify-content: center;
+  gap: .5rem;
+  overflow-x: auto;
+  padding: .2rem .2rem .3rem;
+}
+
+.visor__miniatura {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.6rem;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  opacity: .5;
+  cursor: pointer;
+  transition: opacity .25s, border-color .25s;
+}
+
+.visor__miniatura img {
+  height: 100%;
+}
+
+.visor__miniatura:hover {
+  opacity: .85;
+}
+
+.visor__miniatura[aria-current="true"] {
+  border-color: var(--visor-rojo);
+  opacity: 1;
+}
+
+.visor__miniatura-video {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-color: rgba(0, 21, 32, .35);
+}
+
+.visor__miniatura-video svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  color: #FDF0D5;
+}
+
+@keyframes visor-aparece {
+  from { opacity: 0; }
+}
+
+@keyframes visor-pieza {
+  from { opacity: 0; transform: scale(.97); }
+}
+
+@media (max-width: 760px) {
+  .visor__escenario {
+    padding-inline: 0;
+  }
+
+  .visor__flecha {
+    top: auto;
+    bottom: .5rem;
+    width: 2.6rem;
+    height: 2.6rem;
+    transform: none;
+  }
+
+  .visor__flecha--anterior { left: .5rem; }
+  .visor__flecha--siguiente { right: .5rem; }
+  .visor__flecha--anterior:hover,
+  .visor__flecha--siguiente:hover { transform: none; }
+
+  .visor__miniatura {
+    width: 3.6rem;
+  }
+}

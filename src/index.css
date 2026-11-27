@@ -1,17 +1,63 @@
 
-/* Aquí definimos las Custom properties */
+/* Aquí definimos las Custom properties (valores y reglas de uso en DESIGN.md) */
 :root {
-  --negro: #000;
-  --color-principal: #FDF0D5;
-  --color-secundario: #C1121F;
-  --color-terciario: #003049;
-  /* Tipografía */
-  --tipo-principal: 'Khand', sans-serif;
-  --tipo-secundaria: 'Hind', sans-serif;
+  /* Colores del sistema, tema claro */
+  --bg: #FDF0D5;
+  --surface: #F6E4C0;
+  --fg: #003049;
+  --muted: rgba(0, 48, 73, .72);
+  --line: rgba(0, 48, 73, .18);
+  --faint: rgba(0, 48, 73, .24);
+  --accent: #C1121F;
+  --accent-text: #A50F1A;
+  /* Filtro de duotono para fotos (definido en SobreMi.jsx) */
+  --duo: url(#duo-claro);
+  /* Tipografía del sistema */
+  --font-display: 'Jost', 'Futura', sans-serif;
+  --font-body: 'Outfit', system-ui, sans-serif;
+  /* Líneas y movimiento */
+  --lw: 6px;
+  --ease: cubic-bezier(.7, 0, .2, 1);
+
+  color-scheme: light;
 }
 
-/* Las adaptamos al modo oscuro */
+/* Tema oscuro: sigue al sistema salvo que se haya elegido claro a mano; sin preferencia, queda el claro */
 @media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #003049;
+    --surface: #0B3B56;
+    --fg: #FDF0D5;
+    --muted: rgba(253, 240, 213, .74);
+    --line: rgba(253, 240, 213, .18);
+    --faint: rgba(253, 240, 213, .24);
+    --accent: #D62832;
+    --accent-text: #FF6B6B;
+    --duo: url(#duo-oscuro);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #003049;
+  --surface: #0B3B56;
+  --fg: #FDF0D5;
+  --muted: rgba(253, 240, 213, .74);
+  --line: rgba(253, 240, 213, .18);
+  --faint: rgba(253, 240, 213, .24);
+  --accent: #D62832;
+  --accent-text: #FF6B6B;
+  --duo: url(#duo-oscuro);
+  color-scheme: dark;
+}
+
+/* Texto solo para lectores de pantalla y buscadores */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 }
 /* Opcional */
 /* Configuramos si un usuario ha activado el modo alto contraste. (WD) */
@@ -88,12 +134,12 @@ blockquote:before, blockquote:after, q:before, q:after {
 
 /* Configuramos el texto que seleccionamos */
 ::-moz-selection {
-  background-color: var(--negro);
-  color: var(--blanco);
+  background-color: var(--fg);
+  color: var(--bg);
 }
 ::selection {
-  background-color: var(--negro);
-  color: var(--blanco);
+  background-color: var(--fg);
+  color: var(--bg);
 }
 
 /* Nivelamos problemas de tipografías y colocación de formularios */
@@ -134,9 +180,9 @@ svg {
 body {
   min-height: 100vh;
   font-size: 100%;
-  font-family: var(--tipo-principal);
-  background-color: var(--color-principal);
-  color: var(--color-secundario);
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--fg);
   /* opcional */
   line-height: 1.4em;
   /* opcional */
