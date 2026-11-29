@@ -19,7 +19,9 @@
   --lw: 6px;
   --ease: cubic-bezier(.7, 0, .2, 1);
 
-  color-scheme: light;
+  /* `only`: el navegador no puede oscurecer el tema claro por su cuenta (el modo oscuro
+     automático de Chrome o Samsung Internet en Android volvía marrón el crema) */
+  color-scheme: only light;
 }
 
 /* Tema oscuro: sigue al sistema salvo que se haya elegido claro a mano; sin preferencia, queda el claro */

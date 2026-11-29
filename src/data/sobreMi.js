@@ -16,7 +16,7 @@ export const CAPITULOS = [
   {
     titulo: tx('Cómo pienso', 'How I think'),
     texto: tx(
-      'Creo que [[los detalles]] dicen mucho: una interfaz cuidada muestra que detrás hubo intención, que no es un producto más. Me importa tanto cómo funciona algo por dentro como cómo se ve por fuera, y disfruto pensar en quien va a usarlo: [[anticipar sus dudas]] desde la lógica y acompañarlo desde el diseño.',
+      'Creo que [[los detalles]] dicen mucho: una interfaz cuidada muestra que detrás hubo intención, que no es un producto más. Me importa lo que pasa por dentro de algo tanto como lo que se ve por fuera, y disfruto pensar en quien va a usarlo: [[anticipar sus dudas]] desde la lógica y acompañarlo desde el diseño.',
       'I believe [[details]] say a lot: a carefully crafted interface shows there was intention behind it, that it isn’t just another product. I care as much about how something works on the inside as about how it looks on the outside, and I enjoy thinking about the person who will use it: [[anticipating their questions]] through logic and guiding them through design.',
     ),
   },

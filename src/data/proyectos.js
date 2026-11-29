@@ -28,8 +28,8 @@ export const TRABAJOS = [
     empresa: tx('Empresa española', 'Spanish company'),
     rol: tx('Desarrollador full stack', 'Full stack developer'),
     resumen: tx(
-      'SaaS multiempresa para compañías de servicios técnicos: agenda de tareas, personal, ausencias, fichajes, presupuestos y facturación. Autoría de más de la mitad del código del frontend, participación en casi todos los módulos del panel y, desde 2025, desarrollo en el backend.',
-      'Multi-tenant SaaS for field service companies: task scheduling, staff, absences, time tracking, quotes and invoicing. Author of more than half of the frontend code, involved in almost every module of the admin panel and, since 2025, developing on the backend.',
+      'SaaS multiempresa para compañías de servicios técnicos: agenda de tareas, personal, ausencias, fichajes, presupuestos y facturación. Autoría de más de la mitad del código del frontend, participación en la mayoría de los módulos del panel y, desde 2025, desarrollo en el backend.',
+      'Multi-tenant SaaS for field service companies: task scheduling, staff, absences, time tracking, quotes and invoicing. Author of more than half of the frontend code, involved in most of the admin panel’s modules and, since 2025, developing on the backend.',
     ),
     areas: ['Frontend', 'Backend', tx('Diseño UI/UX', 'UI/UX design')],
     enlaces: [{ nombre: tx('LinkedIn de Manax', 'Manax on LinkedIn'), url: 'https://www.linkedin.com/company/man-ax/' }],
