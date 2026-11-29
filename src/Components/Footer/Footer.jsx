@@ -2,8 +2,8 @@ import { animateScroll } from 'react-scroll'
 import './Footer.css'
 import LogoPortfolio from '../../assets/LogoPortfolio'
 import { DURACION_SCROLL } from '../Navbar/secciones'
-import { ENLACES } from '../../data/contacto'
-import { useIdioma } from '../../i18n/idioma'
+import { ENLACES, CURRICULUM } from '../../data/contacto'
+import { useIdioma, useTraducido } from '../../i18n/idioma'
 
 const TEXTOS = {
   es: { pie: 'Pie de página', curriculum: 'Currículum', arriba: 'Volver arriba' },
@@ -13,6 +13,7 @@ const TEXTOS = {
 // Pie de página: logo chico y nombre a la izquierda; GitHub, LinkedIn, Currículum y Volver arriba a la derecha.
 const Footer = () => {
   const t = TEXTOS[useIdioma().idioma]
+  const curriculum = useTraducido(CURRICULUM)
 
   const volverArriba = (e) => {
     e.preventDefault()
@@ -28,7 +29,7 @@ const Footer = () => {
       <nav className="pie__enlaces" aria-label={t.pie}>
         <a className="pie__enlace" href={ENLACES.github} target="_blank" rel="noreferrer">GitHub</a>
         <a className="pie__enlace" href={ENLACES.linkedin} target="_blank" rel="noreferrer">LinkedIn</a>
-        <a className="pie__enlace" href={ENLACES.curriculum} target="_blank" rel="noreferrer">{t.curriculum}</a>
+        <a className="pie__enlace" href={curriculum.url} download={curriculum.archivo}>{t.curriculum}</a>
         <a className="pie__enlace" href="#inicio" onClick={volverArriba}>{t.arriba} <span aria-hidden="true">↑</span></a>
       </nav>
     </footer>

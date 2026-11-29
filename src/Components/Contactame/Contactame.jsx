@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import './Contactame.css'
-import { ESTADO, RESPUESTA, MOTIVOS, ENLACES } from '../../data/contacto'
+import { ESTADO, RESPUESTA, MOTIVOS, ENLACES, CURRICULUM } from '../../data/contacto'
 import { IconoLinkedIn, IconoGitHub, IconoCurriculum } from '../Iconos/Iconos'
 import { prefiereMenosMovimiento } from '../../utils/preferencias'
 import { useIdioma, useTraducido } from '../../i18n/idioma'
@@ -109,6 +109,7 @@ const Contactame = () => {
   const estado = useTraducido(ESTADO)
   const respuesta = useTraducido(RESPUESTA)
   const motivos = useTraducido(MOTIVOS)
+  const curriculum = useTraducido(CURRICULUM)
   const [valores, setValores] = useState(VACIO)
   const [errores, setErrores] = useState({})
   // editando | enviando | enviado | error
@@ -121,7 +122,7 @@ const Contactame = () => {
   const canales = [
     { id: 'linkedin', nombre: 'LinkedIn', detalle: t.canales.linkedin, url: ENLACES.linkedin, Icono: IconoLinkedIn, flecha: '→' },
     { id: 'github', nombre: 'GitHub', detalle: t.canales.github, url: ENLACES.github, Icono: IconoGitHub, flecha: '→' },
-    { id: 'curriculum', nombre: t.canales.curriculum, detalle: 'PDF', url: ENLACES.curriculum, Icono: IconoCurriculum, flecha: '↓' },
+    { id: 'curriculum', nombre: t.canales.curriculum, detalle: 'PDF', url: curriculum.url, descarga: curriculum.archivo, Icono: IconoCurriculum, flecha: '↓' },
   ]
 
   // La entrada (la D se dibuja, el contenido aparece) corre una vez, al llegar a la sección
@@ -198,9 +199,10 @@ const Contactame = () => {
           <p className="contacto__texto contacto__entra" style={{ '--retraso': '140ms' }}>{t.texto}</p>
           {estado && <p className="contacto__estado contacto__entra" style={{ '--retraso': '200ms' }}>{estado}</p>}
           <ul className="contacto__canales contacto__entra" style={{ '--retraso': '260ms' }}>
-            {canales.map(({ id, nombre, detalle, url, Icono, flecha }) => (
+            {canales.map(({ id, nombre, detalle, url, descarga, Icono, flecha }) => (
               <li key={id}>
-                <a className="contacto__canal" href={url} target="_blank" rel="noreferrer">
+                {/* El currículum se descarga desde el mismo sitio; las redes se abren en otra pestaña */}
+                <a className="contacto__canal" href={url} {...(descarga ? { download: descarga } : { target: '_blank', rel: 'noreferrer' })}>
                   <Icono className="contacto__icono" />
                   <span>
                     <span className="contacto__canal-nombre">{nombre}</span>
